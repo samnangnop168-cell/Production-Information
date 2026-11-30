@@ -84,6 +84,7 @@
   </style>
 </head>
 <body class="bg-canvas text-slate-100 font-sans antialiased min-h-screen selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden">
+  <!-- Subtle background dot matrix -->
   <div class="fixed inset-0 pointer-events-none opacity-25" style="background-image: radial-gradient(#1e2b40 1px, transparent 1px); background-size: 24px 24px;"></div>
 
   <div class="relative z-10 w-full max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 lg:py-10">
@@ -186,10 +187,10 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5">
-            <!-- 1. DATE -->
+            <!-- 1. DATE START -->
             <div>
-              <label for="logDate" data-i18n="dateLabel" class="block text-[11px] font-bold tracking-[0.09em] uppercase text-slate-400 mb-2">
-                DATE
+              <label for="logDate" data-i18n="dateStartLabel" class="block text-[11px] font-bold tracking-[0.09em] uppercase text-slate-400 mb-2">
+                DATE START
               </label>
               <div class="relative flex items-center">
                 <input id="logDate" name="date" type="date" value="2026-11-22" class="sr-only" aria-hidden="true" />
@@ -205,7 +206,7 @@
                 <button
                   id="datePickerTrigger"
                   type="button"
-                  aria-label="Open calendar picker"
+                  aria-label="Open start calendar picker"
                   class="absolute right-2.5 p-1.5 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-slate-800/70 transition-colors cursor-pointer"
                 >
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
@@ -217,47 +218,35 @@
               <p id="dateError" class="hidden mt-1.5 text-xs text-rose-400"></p>
             </div>
 
-            <!-- 2. LINE -->
+            <!-- 2. DATE END -->
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <label for="logLine" data-i18n="lineLabel" class="block text-[11px] font-bold tracking-[0.09em] uppercase text-slate-400">
-                  LINE
-                </label>
-                <button id="toggleNewLineBtn" type="button" data-i18n="newLineBtn" class="text-[11px] font-semibold text-amber-400 hover:text-amber-300 transition-colors cursor-pointer">
-                  + New Line
-                </button>
-              </div>
-
-              <div id="lineSelectWrapper" class="relative flex items-center">
-                <select
-                  id="logLine"
-                  name="line"
-                  class="w-full appearance-none bg-field border border-borderSubtle focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl pl-3.5 pr-10 py-3 text-sm sm:text-[15px] font-semibold text-slate-100 outline-none transition-all cursor-pointer"
-                ></select>
-                <div class="pointer-events-none absolute right-3 text-slate-300">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </div>
-              </div>
-
-              <div id="newLineWrapper" class="hidden mt-1 flex items-center gap-1.5">
+              <label for="logDateEnd" data-i18n="dateEndLabel" class="block text-[11px] font-bold tracking-[0.09em] uppercase text-slate-400 mb-2">
+                DATE END
+              </label>
+              <div class="relative flex items-center">
+                <input id="logDateEnd" name="dateEnd" type="date" value="2026-11-22" class="sr-only" aria-hidden="true" />
                 <input
-                  id="newLineInput"
+                  id="logDateEndDisplay"
                   type="text"
-                  data-i18n-placeholder="newLinePlaceholder"
-                  placeholder="e.g. Line O or Assembly 2"
+                  inputmode="numeric"
+                  value="11/22/2026"
+                  placeholder="MM/DD/YYYY"
                   autocomplete="off"
-                  class="flex-1 min-w-0 bg-field border border-amber-500/60 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-100 placeholder:text-slate-500 outline-none transition-all"
+                  class="w-full bg-field border border-borderSubtle focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl pl-3.5 pr-10 py-3 font-mono text-sm sm:text-[15px] font-semibold text-slate-100 tabular-nums outline-none transition-all"
                 />
-                <button id="registerNewLineBtn" type="button" data-i18n="addBtn" class="px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shrink-0 transition-colors cursor-pointer">
-                  Add
-                </button>
-                <button id="cancelNewLineBtn" type="button" data-i18n="cancelBtn" class="px-2.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold shrink-0 transition-colors cursor-pointer">
-                  Cancel
+                <button
+                  id="dateEndPickerTrigger"
+                  type="button"
+                  aria-label="Open end calendar picker"
+                  class="absolute right-2.5 p-1.5 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-slate-800/70 transition-colors cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="2.5" />
+                    <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
                 </button>
               </div>
-              <p id="lineError" class="hidden mt-1.5 text-xs text-rose-400"></p>
+              <p id="dateEndError" class="hidden mt-1.5 text-xs text-rose-400"></p>
             </div>
 
             <!-- 3. TIME START -->
@@ -319,7 +308,76 @@
               </div>
               <p id="timeEndError" class="hidden mt-1.5 text-xs text-rose-400"></p>
             </div>
+
+            <!-- 5. LINE -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="logLine" data-i18n="lineLabel" class="block text-[11px] font-bold tracking-[0.09em] uppercase text-slate-400">
+                  LINE
+                </label>
+                <button id="toggleNewLineBtn" type="button" data-i18n="newLineBtn" class="text-[11px] font-semibold text-amber-400 hover:text-amber-300 transition-colors cursor-pointer">
+                  + New Line
+                </button>
+              </div>
+
+              <div id="lineSelectWrapper" class="relative flex items-center">
+                <select
+                  id="logLine"
+                  name="line"
+                  class="w-full appearance-none bg-field border border-borderSubtle focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl pl-3.5 pr-10 py-3 text-sm sm:text-[15px] font-semibold text-slate-100 outline-none transition-all cursor-pointer"
+                ></select>
+                <div class="pointer-events-none absolute right-3 text-slate-300">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+
+              <div id="newLineWrapper" class="hidden mt-1 flex items-center gap-1.5">
+                <input
+                  id="newLineInput"
+                  type="text"
+                  data-i18n-placeholder="newLinePlaceholder"
+                  placeholder="e.g. Line O or Assembly 2"
+                  autocomplete="off"
+                  class="flex-1 min-w-0 bg-field border border-amber-500/60 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-100 placeholder:text-slate-500 outline-none transition-all"
+                />
+                <button id="registerNewLineBtn" type="button" data-i18n="addBtn" class="px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shrink-0 transition-colors cursor-pointer">
+                  Add
+                </button>
+                <button id="cancelNewLineBtn" type="button" data-i18n="cancelBtn" class="px-2.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold shrink-0 transition-colors cursor-pointer">
+                  Cancel
+                </button>
+              </div>
+              <p id="lineError" class="hidden mt-1.5 text-xs text-rose-400"></p>
+            </div>
+
+            <!-- 6. CATEGORY -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="logCategory" data-i18n="categoryLabel" class="block text-[11px] font-bold tracking-[0.09em] uppercase text-slate-400">
+                  CATEGORY
+                </label>
+                <span data-i18n="categoryFixedHint" class="text-[11px] text-slate-500">Productivity / Quality Problem</span>
+              </div>
+
+              <div id="categorySelectWrapper" class="relative flex items-center">
+                <select
+                  id="logCategory"
+                  name="category"
+                  class="w-full appearance-none bg-field border border-borderSubtle focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl pl-3.5 pr-10 py-3 text-sm sm:text-[15px] font-semibold text-slate-100 outline-none transition-all cursor-pointer"
+                ></select>
+                <div class="pointer-events-none absolute right-3 text-slate-300">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <!-- Category Quick-Select Chips -->
+          <div id="categoryPresetChipsContainer" class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Quick category presets"></div>
 
           <!-- Live Calculated Duration Strip -->
           <div class="mt-4 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cardElevated/80 border border-borderSubtle/70">
@@ -334,10 +392,13 @@
               <span id="overnightTag" data-i18n="overnightTag" class="hidden text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Overnight
               </span>
+              <span id="multiDayTag" data-i18n="multiDayTag" class="hidden text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                Multi-Day
+              </span>
             </div>
           </div>
 
-          <!-- 5. MODEL NAME -->
+          <!-- 7. MODEL NAME -->
           <div class="mt-5">
             <div class="flex items-center justify-between gap-2 mb-2">
               <label for="modelName" data-i18n="modelNameLabel" class="block text-[11px] font-bold tracking-[0.09em] uppercase text-slate-400">
@@ -400,7 +461,7 @@
             <div id="modelPresetChipsContainer" class="mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label="Quick model name presets"></div>
           </div>
 
-          <!-- 6. REASON STOP -->
+          <!-- 8. REASON STOP -->
           <div class="mt-5">
             <div class="flex items-center justify-between gap-2 mb-2">
               <label for="reasonStop" data-i18n="reasonStopLabel" class="block text-[11px] font-bold tracking-[0.09em] uppercase text-slate-400">
@@ -545,47 +606,61 @@
               />
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
               <div>
-                <label for="gFormEntryDate" data-i18n="gFormEntryDateLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                  Date Entry ID
+                <label for="gFormEntryDate" data-i18n="gFormEntryDateStartLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                  Date Start ID
                 </label>
-                <input id="gFormEntryDate" type="text" placeholder="entry.111111111" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
+                <input id="gFormEntryDate" type="text" placeholder="entry.1579373149" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
+              </div>
+
+              <div>
+                <label for="gFormEntryDateEnd" data-i18n="gFormEntryDateEndLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                  Date End ID
+                </label>
+                <input id="gFormEntryDateEnd" type="text" placeholder="entry.1349354370" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
               </div>
 
               <div>
                 <label for="gFormEntryLine" data-i18n="gFormEntryLineLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
                   Line Entry ID
                 </label>
-                <input id="gFormEntryLine" type="text" placeholder="entry.222222222" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
+                <input id="gFormEntryLine" type="text" placeholder="entry.872976418" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
+              </div>
+
+              <div>
+                <label for="gFormEntryCategory" data-i18n="gFormEntryCategoryLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                  Category Entry ID
+                </label>
+                <input id="gFormEntryCategory" type="text" placeholder="entry.580967233" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
               </div>
 
               <div>
                 <label for="gFormEntryModel" data-i18n="gFormEntryModelLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
                   Model Entry ID
                 </label>
-                <input id="gFormEntryModel" type="text" placeholder="entry.333333333" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
+                <input id="gFormEntryModel" type="text" placeholder="entry.585899588" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
               </div>
 
               <div>
                 <label for="gFormEntryStart" data-i18n="gFormEntryStartLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
                   Start Entry ID
                 </label>
-                <input id="gFormEntryStart" type="text" placeholder="entry.444444444" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
+                <input id="gFormEntryStart" type="text" placeholder="entry.405814912" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
               </div>
 
               <div>
                 <label for="gFormEntryEnd" data-i18n="gFormEntryEndLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
                   End Entry ID
                 </label>
-                <input id="gFormEntryEnd" type="text" placeholder="entry.555555555" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
+                <input id="gFormEntryEnd" type="text" placeholder="entry.1336825193" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
               </div>
 
               <div>
                 <label for="gFormEntryReason" data-i18n="gFormEntryReasonLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
                   Reason Entry ID
                 </label>
-                <input id="gFormEntryReason" type="text" placeholder="entry.666666666" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
+                <input id="gFormEntryReason" type="text" placeholder="entry.992996061" autocomplete="off" class="w-full bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs font-mono text-slate-100 placeholder:text-slate-500 outline-none" />
               </div>
             </div>
 
@@ -633,15 +708,15 @@
           <ul class="mt-3 space-y-2 text-xs text-slate-400 leading-relaxed">
             <li class="flex items-start gap-2">
               <span class="text-amber-400 font-bold">&bull;</span>
-              <span data-i18n="tipPhone"><strong class="text-slate-200">Phone:</strong> Tap preset chips for Line, Model, or Reason Stop to log shifts fast with one hand.</span>
+              <span data-i18n="tipPhone"><strong class="text-slate-200">Phone:</strong> Tap preset chips for Category, Model, or Reason Stop to log shifts fast with one hand.</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="text-amber-400 font-bold">&bull;</span>
-              <span data-i18n="tipTablet"><strong class="text-slate-200">Tablet:</strong> Side-by-side entry and summary cards keep shift windows and Google Form status visible.</span>
+              <span data-i18n="tipTablet"><strong class="text-slate-200">Tablet:</strong> Side-by-side entry and summary cards keep multi-day shift windows and Google Form status visible.</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="text-amber-400 font-bold">&bull;</span>
-              <span data-i18n="tipPc"><strong class="text-slate-200">PC:</strong> Filter logs, export CSV reports, or inspect/copy the Google Apps Script anytime.</span>
+              <span data-i18n="tipPc"><strong class="text-slate-200">PC:</strong> Filter logs by Line or Category, export CSV reports, or inspect/copy the Google Apps Script anytime.</span>
             </li>
           </ul>
         </div>
@@ -661,7 +736,7 @@
               </span>
             </h2>
             <p data-i18n="savedRecordsSubtitle" class="text-xs text-slate-400 mt-0.5">
-              Stored locally in your browser. Filter by line or export to CSV.
+              Stored locally in your browser. Filter by line or category, or export to CSV.
             </p>
           </div>
 
@@ -671,8 +746,8 @@
                 id="searchRecordsInput"
                 type="search"
                 data-i18n-placeholder="searchRecordsPlaceholder"
-                placeholder="Search model, reason or date..."
-                class="w-full sm:w-52 bg-field border border-borderSubtle focus:border-amber-500 rounded-xl pl-3 pr-8 py-2 text-xs text-slate-100 placeholder:text-slate-500 outline-none"
+                placeholder="Search model, category, reason or date..."
+                class="w-full sm:w-56 bg-field border border-borderSubtle focus:border-amber-500 rounded-xl pl-3 pr-8 py-2 text-xs text-slate-100 placeholder:text-slate-500 outline-none"
               />
             </div>
 
@@ -682,6 +757,14 @@
               class="bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200 outline-none cursor-pointer"
             >
               <option value="ALL">All Lines</option>
+            </select>
+
+            <select
+              id="filterCategorySelect"
+              aria-label="Filter records by category"
+              class="bg-field border border-borderSubtle focus:border-amber-500 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200 outline-none cursor-pointer"
+            >
+              <option value="ALL">All Categories</option>
             </select>
 
             <button
@@ -706,8 +789,10 @@
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-borderSubtle text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                <th data-i18n="thDate" class="py-2.5 px-3">Date</th>
+                <th data-i18n="thDateStart" class="py-2.5 px-3">Date Start</th>
+                <th data-i18n="thDateEnd" class="py-2.5 px-3">Date End</th>
                 <th data-i18n="thLine" class="py-2.5 px-3">Line</th>
+                <th data-i18n="thCategory" class="py-2.5 px-3">Category</th>
                 <th data-i18n="thModel" class="py-2.5 px-3">Model Name</th>
                 <th data-i18n="thStart" class="py-2.5 px-3">Time Start</th>
                 <th data-i18n="thEnd" class="py-2.5 px-3">Time End</th>
@@ -739,10 +824,10 @@
       <div class="flex items-center justify-between gap-3 pb-3 border-b border-borderSubtle">
         <div>
           <h3 data-i18n="masterModalTitle" class="text-base sm:text-lg font-bold text-slate-100">
-            Manage Master Lists — Lines &amp; Model Names
+            Manage Master Lists — Lines, Categories &amp; Models
           </h3>
           <p data-i18n="masterModalSubtitle" class="text-xs text-slate-400 mt-0.5">
-            Register new lines or models anytime. Custom entries persist in your browser.
+            Register new lines or models anytime. Categories are fixed to Productivity and Quality Problem.
           </p>
         </div>
         <button id="closeMasterListsBtn" type="button" aria-label="Close master lists modal" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
@@ -767,6 +852,14 @@
 
         <div class="bg-field/70 border border-borderSubtle rounded-xl p-4">
           <div class="flex items-center justify-between mb-3">
+            <h4 data-i18n="masterCategoriesHeading" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Categories</h4>
+            <span id="masterCategoryCount" class="text-[11px] font-mono text-slate-400">0</span>
+          </div>
+          <ul id="masterCategoriesList" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></ul>
+        </div>
+
+        <div class="bg-field/70 border border-borderSubtle rounded-xl p-4">
+          <div class="flex items-center justify-between mb-3">
             <h4 data-i18n="masterModelsHeading" class="text-xs font-bold uppercase tracking-wider text-sky-400">Model Names</h4>
             <span id="masterModelCount" class="text-[11px] font-mono text-slate-400">0</span>
           </div>
@@ -777,7 +870,7 @@
           <ul id="masterModelsList" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></ul>
         </div>
 
-        <div class="bg-field/70 border border-borderSubtle rounded-xl p-4 md:col-span-2">
+        <div class="bg-field/70 border border-borderSubtle rounded-xl p-4">
           <div class="flex items-center justify-between mb-3">
             <h4 data-i18n="masterReasonsHeading" class="text-xs font-bold uppercase tracking-wider text-amber-400">Reason Stop Presets</h4>
             <span id="masterReasonCount" class="text-[11px] font-mono text-slate-400">0</span>
@@ -786,7 +879,7 @@
             <input id="masterNewReasonInput" type="text" data-i18n-placeholder="newReasonPlaceholder" placeholder="New stop reason..." class="flex-1 min-w-0 bg-card border border-borderSubtle focus:border-amber-500 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 outline-none" />
             <button id="masterAddReasonBtn" type="button" data-i18n="addBtn" class="px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shrink-0 cursor-pointer">Add</button>
           </div>
-          <ul id="masterReasonsList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 max-h-48 overflow-y-auto pr-1"></ul>
+          <ul id="masterReasonsList" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></ul>
         </div>
       </div>
 
@@ -846,7 +939,9 @@ function doPost(e) {
     sheet.appendRow([
       new Date(),
       data.date || '',
+      data.dateEnd || data.date || '',
       data.line || 'Line A',
+      data.category || 'Productivity',
       data.modelName || 'Unspecified',
       data.timeStart || '',
       data.timeEnd || '',
@@ -870,7 +965,7 @@ function getOrCreateLogSheet_() {
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
     sheet.appendRow([
-      'Logged At', 'Date', 'Line', 'Model Name', 'Time Start', 'Time End', 'Duration (Hrs)', 'Reason Stop'
+      'Logged At', 'Date Start', 'Date End', 'Line', 'Category', 'Model Name', 'Time Start', 'Time End', 'Duration (Hrs)', 'Reason Stop'
     ]);
     sheet.setFrozenRows(1);
   }
@@ -898,9 +993,10 @@ function toMinutes_(hhmm) {
 
       const STORAGE_KEY = 'shift_downtime_logs_v1';
       const LINES_STORAGE_KEY = 'shift_master_lines_v1';
+      const CATEGORIES_STORAGE_KEY = 'shift_master_categories_v1';
       const MODELS_STORAGE_KEY = 'shift_master_models_v1';
       const REASONS_STORAGE_KEY = 'shift_master_reasons_v1';
-      const GFORM_CONFIG_KEY = 'shift_gform_auto_config_v1';
+      const GFORM_CONFIG_KEY = 'shift_gform_auto_config_v2';
       const LANG_STORAGE_KEY = 'shift_app_language_v1';
       const DEFAULT_GFORM_UNLOCK_PASSWORD = '1234';
 
@@ -913,16 +1009,20 @@ function toMinutes_(hhmm) {
           recordsBtn: 'Records',
           shiftLogEntryBadge: 'SHIFT LOG ENTRY',
           saveRecordBtn: 'Save Record',
-          dateLabel: 'DATE',
+          dateStartLabel: 'DATE START',
+          dateEndLabel: 'DATE END',
           lineLabel: 'LINE',
           newLineBtn: '+ New Line',
           newLinePlaceholder: 'e.g. Line O or Assembly 2',
+          categoryLabel: 'CATEGORY',
+          categoryFixedHint: 'Productivity / Quality Problem',
           addBtn: 'Add',
           cancelBtn: 'Cancel',
           timeStartLabel: 'TIME START',
           timeEndLabel: 'TIME END',
           calculatedWindowLabel: 'Calculated Window:',
           overnightTag: 'Overnight',
+          multiDayTag: 'Multi-Day',
           modelNameLabel: 'MODEL NAME',
           registerModelBtn: '+ Register Model',
           productSkuHint: 'Product / SKU',
@@ -952,8 +1052,10 @@ function toMinutes_(hhmm) {
           passwordUpdatedMsg: 'Unlock password updated.',
           autoSendOnSave: 'Auto-send on Save',
           gFormUrlLabel: 'Google Form URL or /formResponse Action URL',
-          gFormEntryDateLabel: 'Date Entry ID',
+          gFormEntryDateStartLabel: 'Date Start ID',
+          gFormEntryDateEndLabel: 'Date End ID',
           gFormEntryLineLabel: 'Line Entry ID',
+          gFormEntryCategoryLabel: 'Category Entry ID',
           gFormEntryModelLabel: 'Model Entry ID',
           gFormEntryStartLabel: 'Start Entry ID',
           gFormEntryEndLabel: 'End Entry ID',
@@ -962,17 +1064,20 @@ function toMinutes_(hhmm) {
           saveFormSettingsBtn: 'Save Form Settings',
           workflowTipsTitle: 'Multi-Device Workflow Tips',
           responsiveBadge: 'Responsive',
-          tipPhone: '<strong class="text-slate-200">Phone:</strong> Tap preset chips for Line, Model, or Reason Stop to log shifts fast with one hand.',
-          tipTablet: '<strong class="text-slate-200">Tablet:</strong> Side-by-side entry and summary cards keep shift windows and Google Form status visible.',
-          tipPc: '<strong class="text-slate-200">PC:</strong> Filter logs, export CSV reports, or inspect/copy the Google Apps Script anytime.',
+          tipPhone: '<strong class="text-slate-200">Phone:</strong> Tap preset chips for Category, Model, or Reason Stop to log shifts fast with one hand.',
+          tipTablet: '<strong class="text-slate-200">Tablet:</strong> Side-by-side entry and summary cards keep multi-day shift windows and Google Form status visible.',
+          tipPc: '<strong class="text-slate-200">PC:</strong> Filter logs by Line or Category, export CSV reports, or inspect/copy the Google Apps Script anytime.',
           savedRecordsTitle: 'Saved Shift & Downtime Records',
-          savedRecordsSubtitle: 'Stored locally in your browser. Filter by line or export to CSV.',
-          searchRecordsPlaceholder: 'Search model, reason or date...',
+          savedRecordsSubtitle: 'Stored locally in your browser. Filter by line or category, or export to CSV.',
+          searchRecordsPlaceholder: 'Search model, category, reason or date...',
           allLinesOption: 'All Lines',
+          allCategoriesOption: 'All Categories',
           exportCsvBtn: 'Export CSV',
           clearAllBtn: 'Clear All',
-          thDate: 'Date',
+          thDateStart: 'Date Start',
+          thDateEnd: 'Date End',
           thLine: 'Line',
+          thCategory: 'Category',
           thModel: 'Model Name',
           thStart: 'Time Start',
           thEnd: 'Time End',
@@ -982,9 +1087,10 @@ function toMinutes_(hhmm) {
           emptyRecordsMsg: 'No shift or downtime records match your filter.',
           emptyRecordsSub: 'Submit a Shift Log Entry above to record a new log.',
           noStopLogged: 'No stop logged',
-          masterModalTitle: 'Manage Master Lists — Lines & Model Names',
-          masterModalSubtitle: 'Register new lines or models anytime. Custom entries persist in your browser.',
+          masterModalTitle: 'Manage Master Lists — Lines, Categories & Models',
+          masterModalSubtitle: 'Register new lines or models anytime. Categories are fixed to Productivity and Quality Problem.',
           masterLinesHeading: 'Production Lines',
+          masterCategoriesHeading: 'Categories',
           masterModelsHeading: 'Model Names',
           masterReasonsHeading: 'Reason Stop Presets',
           newLineNamePlaceholder: 'New line name...',
@@ -1005,16 +1111,20 @@ function toMinutes_(hhmm) {
           recordsBtn: 'កំណត់ត្រា',
           shiftLogEntryBadge: 'កត់ត្រាវេនធ្វើការ',
           saveRecordBtn: 'រក្សាទុក',
-          dateLabel: 'កាលបរិច្ឆេទ',
+          dateStartLabel: 'កាលបរិច្ឆេទចាប់ផ្តើម',
+          dateEndLabel: 'កាលបរិច្ឆេទបញ្ចប់',
           lineLabel: 'ខ្សែផលិតកម្ម (LINE)',
           newLineBtn: '+ បន្ថែមខ្សែថ្មី',
           newLinePlaceholder: 'ឧ. Line O ឬ Assembly 2',
+          categoryLabel: 'ប្រភេទ (CATEGORY)',
+          categoryFixedHint: 'Productivity / Quality Problem',
           addBtn: 'បន្ថែម',
           cancelBtn: 'បោះបង់',
           timeStartLabel: 'ម៉ោងចាប់ផ្តើម',
           timeEndLabel: 'ម៉ោងបញ្ចប់',
           calculatedWindowLabel: 'រយៈពេលសរុប:',
           overnightTag: 'ឆ្លងយប់',
+          multiDayTag: 'ច្រើនថ្ងៃ',
           modelNameLabel: 'ឈ្មោះម៉ូដែល (MODEL NAME)',
           registerModelBtn: '+ ចុះឈ្មោះម៉ូដែល',
           productSkuHint: 'ផលិតផល / SKU',
@@ -1044,8 +1154,10 @@ function toMinutes_(hhmm) {
           passwordUpdatedMsg: 'បានធ្វើបច្ចុប្បន្នភាពលេខសម្ងាត់។',
           autoSendOnSave: 'ផ្ញើស្វ័យប្រវត្តិពេលរក្សាទុក',
           gFormUrlLabel: 'តំណភ្ជាប់ Google Form ឬ /formResponse URL',
-          gFormEntryDateLabel: 'លេខកូដ Date Entry ID',
+          gFormEntryDateStartLabel: 'លេខកូដ Date Start ID',
+          gFormEntryDateEndLabel: 'លេខកូដ Date End ID',
           gFormEntryLineLabel: 'លេខកូដ Line Entry ID',
+          gFormEntryCategoryLabel: 'លេខកូដ Category Entry ID',
           gFormEntryModelLabel: 'លេខកូដ Model Entry ID',
           gFormEntryStartLabel: 'លេខកូដ Start Entry ID',
           gFormEntryEndLabel: 'លេខកូដ End Entry ID',
@@ -1054,17 +1166,20 @@ function toMinutes_(hhmm) {
           saveFormSettingsBtn: 'រក្សាទុកការកំណត់ Form',
           workflowTipsTitle: 'គន្លឹះប្រើប្រាស់គ្រប់ឧបករណ៍',
           responsiveBadge: 'ឆ្លើយតបគ្រប់អេក្រង់',
-          tipPhone: '<strong class="text-slate-200">ទូរស័ព្ទ:</strong> ចុចលើប៊ូតុងជម្រើសរហ័សសម្រាប់ Line, Model ឬ Reason Stop ដើម្បីកត់ត្រាបានលឿន។',
+          tipPhone: '<strong class="text-slate-200">ទូរស័ព្ទ:</strong> ចុចលើប៊ូតុងជម្រើសរហ័សសម្រាប់ Category, Model ឬ Reason Stop ដើម្បីកត់ត្រាបានលឿន។',
           tipTablet: '<strong class="text-slate-200">ថេប្លេត:</strong> បង្ហាញទម្រង់បញ្ចូល និងព័ត៌មានសង្ខេបទន្ទឹមគ្នាបានច្បាស់។',
-          tipPc: '<strong class="text-slate-200">កុំព្យូទ័រ:</strong> ត្រងទិន្នន័យ នាំចេញជា CSV ឬមើល/ចម្លង Google Apps Script បានងាយស្រួល។',
+          tipPc: '<strong class="text-slate-200">កុំព្យូទ័រ:</strong> ត្រងទិន្នន័យតាម Line ឬ Category នាំចេញជា CSV ឬមើល/ចម្លង Google Apps Script។',
           savedRecordsTitle: 'កំណត់ត្រាវេនធ្វើការ និងពេលឈប់ដែលបានរក្សាទុក',
-          savedRecordsSubtitle: 'រក្សាទុកក្នុងកម្មវិធីរុករករបស់អ្នក។ អាចត្រងតាមខ្សែផលិតកម្ម ឬនាំចេញជា CSV។',
-          searchRecordsPlaceholder: 'ស្វែងរកម៉ូដែល មូលហេតុ ឬកាលបរិច្ឆេទ...',
+          savedRecordsSubtitle: 'រក្សាទុកក្នុងកម្មវិធីរុករករបស់អ្នក។ អាចត្រងតាមខ្សែផលិតកម្ម ឬប្រភេទ ឬនាំចេញជា CSV។',
+          searchRecordsPlaceholder: 'ស្វែងរកម៉ូដែល ប្រភេទ មូលហេតុ ឬកាលបរិច្ឆេទ...',
           allLinesOption: 'គ្រប់ខ្សែផលិតកម្ម',
+          allCategoriesOption: 'គ្រប់ប្រភេទ',
           exportCsvBtn: 'នាំចេញ CSV',
           clearAllBtn: 'លុបទាំងអស់',
-          thDate: 'កាលបរិច្ឆេទ',
+          thDateStart: 'កាលបរិច្ឆេទចាប់ផ្តើម',
+          thDateEnd: 'កាលបរិច្ឆេទបញ្ចប់',
           thLine: 'ខ្សែ',
+          thCategory: 'ប្រភេទ',
           thModel: 'ឈ្មោះម៉ូដែល',
           thStart: 'ម៉ោងចាប់ផ្តើម',
           thEnd: 'ម៉ោងបញ្ចប់',
@@ -1074,9 +1189,10 @@ function toMinutes_(hhmm) {
           emptyRecordsMsg: 'មិនមានកំណត់ត្រាដែលត្រូវនឹងការស្វែងរកទេ។',
           emptyRecordsSub: 'បំពេញទម្រង់ខាងលើ ហើយចុច រក្សាទុក ដើម្បីបង្កើតកំណត់ត្រាថ្មី។',
           noStopLogged: 'គ្មានការឈប់',
-          masterModalTitle: 'គ្រប់គ្រងបញ្ជីមេ — ខ្សែផលិតកម្ម និងឈ្មោះម៉ូដែល',
-          masterModalSubtitle: 'ចុះឈ្មោះខ្សែ ឬម៉ូដែលថ្មីបានគ្រប់ពេល ហើយរក្សាទុកក្នុងឧបករណ៍របស់អ្នក។',
+          masterModalTitle: 'គ្រប់គ្រងបញ្ជីមេ — ខ្សែផលិតកម្ម ប្រភេទ និងម៉ូដែល',
+          masterModalSubtitle: 'ចុះឈ្មោះខ្សែ ឬម៉ូដែលថ្មីបានគ្រប់ពេល។ ប្រភេទកំណត់ត្រឹម Productivity និង Quality Problem។',
           masterLinesHeading: 'ខ្សែផលិតកម្ម',
+          masterCategoriesHeading: 'ប្រភេទ (Categories)',
           masterModelsHeading: 'ឈ្មោះម៉ូដែល',
           masterReasonsHeading: 'មូលហេតុឈប់លំនាំដើម',
           newLineNamePlaceholder: 'ឈ្មោះខ្សែថ្មី...',
@@ -1095,6 +1211,7 @@ function toMinutes_(hhmm) {
         'Line A', 'Line B', 'Line C', 'Line D', 'Line E', 'Line F', 'Line G',
         'Line H', 'Line I', 'Line J', 'Line K', 'Line L', 'Line M', 'Line N',
       ];
+      const ALLOWED_CATEGORIES = ['Productivity', 'Quality Problem'];
       const DEFAULT_MODELS = ['Triton-CONCH', 'SCALE', 'MEG', 'GILL', 'FAN motor', 'NISO', 'X12'];
       const DEFAULT_REASONS = ['Material Jam', 'Sensor Maintenance', 'Changeover', 'Calibration', 'Power Flicker'];
 
@@ -1108,6 +1225,11 @@ function toMinutes_(hhmm) {
       const datePickerTrigger = document.getElementById('datePickerTrigger');
       const dateError = document.getElementById('dateError');
 
+      const logDateEndInput = document.getElementById('logDateEnd');
+      const logDateEndDisplay = document.getElementById('logDateEndDisplay');
+      const dateEndPickerTrigger = document.getElementById('dateEndPickerTrigger');
+      const dateEndError = document.getElementById('dateEndError');
+
       const logLineSelect = document.getElementById('logLine');
       const lineSelectWrapper = document.getElementById('lineSelectWrapper');
       const newLineWrapper = document.getElementById('newLineWrapper');
@@ -1116,6 +1238,9 @@ function toMinutes_(hhmm) {
       const registerNewLineBtn = document.getElementById('registerNewLineBtn');
       const cancelNewLineBtn = document.getElementById('cancelNewLineBtn');
       const lineError = document.getElementById('lineError');
+
+      const logCategorySelect = document.getElementById('logCategory');
+      const categoryPresetChipsContainer = document.getElementById('categoryPresetChipsContainer');
 
       const timeStartInput = document.getElementById('timeStart');
       const timeStartDisplay = document.getElementById('timeStartDisplay');
@@ -1129,6 +1254,7 @@ function toMinutes_(hhmm) {
 
       const durationBadge = document.getElementById('durationBadge');
       const overnightTag = document.getElementById('overnightTag');
+      const multiDayTag = document.getElementById('multiDayTag');
 
       const modelNameInput = document.getElementById('modelName');
       const modelNameSelect = document.getElementById('modelNameSelect');
@@ -1157,6 +1283,7 @@ function toMinutes_(hhmm) {
       const filteredCountBadge = document.getElementById('filteredCountBadge');
       const searchRecordsInput = document.getElementById('searchRecordsInput');
       const filterLineSelect = document.getElementById('filterLineSelect');
+      const filterCategorySelect = document.getElementById('filterCategorySelect');
       const exportCsvBtn = document.getElementById('exportCsvBtn');
       const clearAllBtn = document.getElementById('clearAllBtn');
       const recordsTableBody = document.getElementById('recordsTableBody');
@@ -1171,6 +1298,8 @@ function toMinutes_(hhmm) {
       const masterAddLineBtn = document.getElementById('masterAddLineBtn');
       const masterLinesList = document.getElementById('masterLinesList');
       const masterLineCount = document.getElementById('masterLineCount');
+      const masterCategoriesList = document.getElementById('masterCategoriesList');
+      const masterCategoryCount = document.getElementById('masterCategoryCount');
       const masterNewModelInput = document.getElementById('masterNewModelInput');
       const masterAddModelBtn = document.getElementById('masterAddModelBtn');
       const masterModelsList = document.getElementById('masterModelsList');
@@ -1200,7 +1329,9 @@ function toMinutes_(hhmm) {
       const gFormNewPasswordInput = document.getElementById('gFormNewPasswordInput');
       const gFormResponseUrlInput = document.getElementById('gFormResponseUrl');
       const gFormEntryDateInput = document.getElementById('gFormEntryDate');
+      const gFormEntryDateEndInput = document.getElementById('gFormEntryDateEnd');
       const gFormEntryLineInput = document.getElementById('gFormEntryLine');
+      const gFormEntryCategoryInput = document.getElementById('gFormEntryCategory');
       const gFormEntryModelInput = document.getElementById('gFormEntryModel');
       const gFormEntryStartInput = document.getElementById('gFormEntryStart');
       const gFormEntryEndInput = document.getElementById('gFormEntryEnd');
@@ -1212,10 +1343,20 @@ function toMinutes_(hhmm) {
 
       let currentLang = loadLanguage();
       let linesList = loadMasterList(LINES_STORAGE_KEY, DEFAULT_LINES);
+      let categoriesList = [...ALLOWED_CATEGORIES];
       let modelsList = loadMasterList(MODELS_STORAGE_KEY, DEFAULT_MODELS);
       let reasonsList = loadMasterList(REASONS_STORAGE_KEY, DEFAULT_REASONS);
       let gFormConfig = loadGFormConfig();
       let records = loadRecords();
+      let userManuallyChangedDateEnd = false;
+
+      try {
+        localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(categoriesList));
+      } catch (_) {}
+
+      function normalizeAllowedCategory(val) {
+        return val === 'Quality Problem' ? 'Quality Problem' : 'Productivity';
+      }
 
       function t(key) {
         return TRANSLATIONS[currentLang]?.[key] ?? TRANSLATIONS.en[key] ?? key;
@@ -1259,9 +1400,13 @@ function toMinutes_(hhmm) {
         renderModelControls(modelNameInput.value.trim());
         modelNameSelect.value = selectedModelVal;
 
-        const selectedFilterVal = filterLineSelect.value;
+        const selectedLineFilterVal = filterLineSelect.value;
         renderLineControls(logLineSelect.value);
-        filterLineSelect.value = selectedFilterVal;
+        filterLineSelect.value = selectedLineFilterVal;
+
+        const selectedCatFilterVal = filterCategorySelect.value;
+        renderCategoryControls(logCategorySelect.value);
+        filterCategorySelect.value = selectedCatFilterVal;
 
         updateGFormLockUI();
         renderRecords();
@@ -1280,7 +1425,9 @@ function toMinutes_(hhmm) {
             'https://docs.google.com/forms/d/e/1FAIpQLSempmWQwa3y8vnVvQhrGbDANNsiXs7NQYaOR449YL1TAaNJMA/viewform?usp=pp_url',
           entries: {
             date: 'entry.1579373149',
+            dateEnd: 'entry.1349354370',
             line: 'entry.872976418',
+            category: 'entry.580967233',
             modelName: 'entry.585899588',
             timeStart: 'entry.405814912',
             timeEnd: 'entry.1336825193',
@@ -1298,7 +1445,9 @@ function toMinutes_(hhmm) {
             formUrl: String(parsed.formUrl || defaults.formUrl).trim(),
             entries: {
               date: String(parsed.entries?.date || defaults.entries.date).trim(),
+              dateEnd: String(parsed.entries?.dateEnd || defaults.entries.dateEnd).trim(),
               line: String(parsed.entries?.line || defaults.entries.line).trim(),
+              category: String(parsed.entries?.category || defaults.entries.category).trim(),
               modelName: String(parsed.entries?.modelName || defaults.entries.modelName).trim(),
               timeStart: String(parsed.entries?.timeStart || defaults.entries.timeStart).trim(),
               timeEnd: String(parsed.entries?.timeEnd || defaults.entries.timeEnd).trim(),
@@ -1315,7 +1464,9 @@ function toMinutes_(hhmm) {
         const editableInputs = [
           gFormResponseUrlInput,
           gFormEntryDateInput,
+          gFormEntryDateEndInput,
           gFormEntryLineInput,
+          gFormEntryCategoryInput,
           gFormEntryModelInput,
           gFormEntryStartInput,
           gFormEntryEndInput,
@@ -1351,7 +1502,9 @@ function toMinutes_(hhmm) {
         gFormEnabledCheckbox.checked = gFormConfig.enabled;
         gFormResponseUrlInput.value = gFormConfig.formUrl;
         gFormEntryDateInput.value = gFormConfig.entries.date;
+        gFormEntryDateEndInput.value = gFormConfig.entries.dateEnd;
         gFormEntryLineInput.value = gFormConfig.entries.line;
+        gFormEntryCategoryInput.value = gFormConfig.entries.category;
         gFormEntryModelInput.value = gFormConfig.entries.modelName;
         gFormEntryStartInput.value = gFormConfig.entries.timeStart;
         gFormEntryEndInput.value = gFormConfig.entries.timeEnd;
@@ -1371,7 +1524,9 @@ function toMinutes_(hhmm) {
           formUrl: gFormResponseUrlInput.value.trim(),
           entries: {
             date: normalizeEntryId(gFormEntryDateInput.value),
+            dateEnd: normalizeEntryId(gFormEntryDateEndInput.value),
             line: normalizeEntryId(gFormEntryLineInput.value),
+            category: normalizeEntryId(gFormEntryCategoryInput.value),
             modelName: normalizeEntryId(gFormEntryModelInput.value),
             timeStart: normalizeEntryId(gFormEntryStartInput.value),
             timeEnd: normalizeEntryId(gFormEntryEndInput.value),
@@ -1380,7 +1535,9 @@ function toMinutes_(hhmm) {
         };
 
         gFormEntryDateInput.value = gFormConfig.entries.date;
+        gFormEntryDateEndInput.value = gFormConfig.entries.dateEnd;
         gFormEntryLineInput.value = gFormConfig.entries.line;
+        gFormEntryCategoryInput.value = gFormConfig.entries.category;
         gFormEntryModelInput.value = gFormConfig.entries.modelName;
         gFormEntryStartInput.value = gFormConfig.entries.timeStart;
         gFormEntryEndInput.value = gFormConfig.entries.timeEnd;
@@ -1390,7 +1547,7 @@ function toMinutes_(hhmm) {
         try {
           localStorage.setItem(GFORM_CONFIG_KEY, JSON.stringify(gFormConfig));
           if (notify) {
-            showToast(passwordChanged ? t('passwordUpdatedMsg') : 'Saved.', 'success');
+            showToast(passwordChanged ? t('passwordUpdatedMsg') : 'Form settings saved.', 'success');
           }
         } catch (_) {}
       }
@@ -1431,7 +1588,9 @@ function toMinutes_(hhmm) {
         const params = new URLSearchParams();
         const fieldMap = [
           { key: gFormConfig.entries.date, value: record.dateDisplay || record.dateIso },
+          { key: gFormConfig.entries.dateEnd, value: record.dateEndDisplay || record.dateEndIso || record.dateDisplay || record.dateIso },
           { key: gFormConfig.entries.line, value: record.line },
+          { key: gFormConfig.entries.category, value: normalizeAllowedCategory(record.category) },
           { key: gFormConfig.entries.modelName, value: record.modelName || '' },
           { key: gFormConfig.entries.timeStart, value: record.timeStartDisplay },
           { key: gFormConfig.entries.timeEnd, value: record.timeEndDisplay },
@@ -1455,7 +1614,7 @@ function toMinutes_(hhmm) {
             body: params.toString(),
           });
           const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          gFormStatusText.textContent = `${mappedCount} (${nowTime})`;
+          gFormStatusText.textContent = `Sent ${mappedCount} fields (${nowTime})`;
           gFormStatusText.className = 'text-[11px] text-emerald-300';
         } catch (_) {}
       }
@@ -1608,6 +1767,45 @@ function toMinutes_(hhmm) {
         filterLineSelect.value = currentFilter === 'ALL' || linesList.includes(currentFilter) ? currentFilter : 'ALL';
       }
 
+      function updateCategoryChipHighlight() {
+        const selected = normalizeAllowedCategory(logCategorySelect.value);
+        categoryPresetChipsContainer.querySelectorAll('.category-preset-chip').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-category-preset') === selected;
+          if (isMatch) {
+            btn.className = 'category-preset-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 transition-colors cursor-pointer';
+          } else {
+            btn.className = 'category-preset-chip px-2.5 py-1 rounded-lg text-[11px] font-medium bg-field hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-borderSubtle/80 transition-colors cursor-pointer';
+          }
+        });
+      }
+
+      function renderCategoryControls(selectedValue) {
+        const currentVal = normalizeAllowedCategory(selectedValue || logCategorySelect.value || 'Productivity');
+        const currentFilter = filterCategorySelect.value || 'ALL';
+
+        logCategorySelect.innerHTML = ALLOWED_CATEGORIES
+          .map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
+          .join('');
+        logCategorySelect.value = currentVal;
+
+        categoryPresetChipsContainer.innerHTML = ALLOWED_CATEGORIES
+          .map(
+            (cat) => `
+              <button type="button" data-category-preset="${escapeHtml(cat)}" class="category-preset-chip px-2.5 py-1 rounded-lg text-[11px] font-medium bg-field hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-borderSubtle/80 transition-colors cursor-pointer">
+                ${escapeHtml(cat)}
+              </button>
+            `
+          )
+          .join('');
+        updateCategoryChipHighlight();
+
+        filterCategorySelect.innerHTML =
+          `<option value="ALL">${escapeHtml(t('allCategoriesOption'))}</option>` +
+          ALLOWED_CATEGORIES.map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
+        filterCategorySelect.value =
+          currentFilter === 'ALL' || ALLOWED_CATEGORIES.includes(currentFilter) ? currentFilter : 'ALL';
+      }
+
       function renderReasonControls() {
         stopReasonSuggestions.innerHTML = reasonsList
           .map((reason) => `<option value="${escapeHtml(reason)}"></option>`)
@@ -1645,6 +1843,7 @@ function toMinutes_(hhmm) {
 
       function renderMasterModalLists() {
         masterLineCount.textContent = String(linesList.length);
+        masterCategoryCount.textContent = String(ALLOWED_CATEGORIES.length);
         masterModelCount.textContent = String(modelsList.length);
         masterReasonCount.textContent = String(reasonsList.length);
 
@@ -1656,6 +1855,17 @@ function toMinutes_(hhmm) {
                 <button type="button" data-remove-line="${escapeHtml(line)}" class="remove-line-btn text-slate-500 hover:text-rose-400 text-[11px] font-semibold px-1.5 py-0.5 rounded transition-colors cursor-pointer">
                   ${escapeHtml(t('removeBtn'))}
                 </button>
+              </li>
+            `
+          )
+          .join('');
+
+        masterCategoriesList.innerHTML = ALLOWED_CATEGORIES
+          .map(
+            (cat) => `
+              <li class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-card border border-borderSubtle/70 text-xs">
+                <span class="font-medium text-emerald-300 truncate">${escapeHtml(cat)}</span>
+                <span class="text-[10px] font-mono text-slate-500">Fixed</span>
               </li>
             `
           )
@@ -1749,6 +1959,27 @@ function toMinutes_(hhmm) {
         return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
       }
 
+      function addDaysToIso(isoStr, daysToAdd) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoStr || '').trim());
+        if (!match) return isoStr;
+        const dt = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+        dt.setUTCDate(dt.getUTCDate() + daysToAdd);
+        return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+      }
+
+      function isoToUtcEpochMs(isoStr, hhmm) {
+        const dMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoStr || '').trim());
+        const tMatch = /^(\d{2}):(\d{2})$/.exec(String(hhmm || '').trim());
+        if (!dMatch || !tMatch) return null;
+        return Date.UTC(
+          Number(dMatch[1]),
+          Number(dMatch[2]) - 1,
+          Number(dMatch[3]),
+          Number(tMatch[1]),
+          Number(tMatch[2])
+        );
+      }
+
       function hhmmTo12Hour(hhmm) {
         const match = /^(\d{2}):(\d{2})$/.exec(String(hhmm || '').trim());
         if (!match) return '08:00 AM';
@@ -1782,10 +2013,37 @@ function toMinutes_(hhmm) {
         return null;
       }
 
-      function calculateDurationInfo(start24, end24) {
+      function calculateDurationInfo(startDateIso, start24, endDateIso, end24) {
         const sMatch = /^(\d{2}):(\d{2})$/.exec(start24 || '');
         const eMatch = /^(\d{2}):(\d{2})$/.exec(end24 || '');
-        if (!sMatch || !eMatch) return { minutes: 0, label: '0h 00m', isOvernight: false };
+        if (!sMatch || !eMatch) {
+          return { minutes: 0, label: '0h 00m', isOvernight: false, isMultiDay: false };
+        }
+
+        const effectiveEndIso = endDateIso || startDateIso;
+        const startMs = isoToUtcEpochMs(startDateIso, start24);
+        const endMs = isoToUtcEpochMs(effectiveEndIso, end24);
+
+        if (startMs !== null && endMs !== null) {
+          let diffMins = Math.round((endMs - startMs) / 60000);
+          let isOvernight = false;
+          let isMultiDay = effectiveEndIso > startDateIso;
+
+          if (diffMins < 0 && effectiveEndIso === startDateIso) {
+            diffMins += 1440;
+            isOvernight = true;
+          } else if (diffMins < 0) {
+            diffMins = 0;
+          }
+
+          return {
+            minutes: diffMins,
+            label: `${Math.floor(diffMins / 60)}h ${String(diffMins % 60).padStart(2, '0')}m`,
+            isOvernight,
+            isMultiDay,
+          };
+        }
+
         const startTotal = Number(sMatch[1]) * 60 + Number(sMatch[2]);
         const endTotal = Number(eMatch[1]) * 60 + Number(eMatch[2]);
         let diff = endTotal - startTotal;
@@ -1798,13 +2056,31 @@ function toMinutes_(hhmm) {
           minutes: diff,
           label: `${Math.floor(diff / 60)}h ${String(diff % 60).padStart(2, '0')}m`,
           isOvernight,
+          isMultiDay: false,
         };
       }
 
       function updateDurationPreview() {
-        const info = calculateDurationInfo(timeStartInput.value, timeEndInput.value);
+        const info = calculateDurationInfo(
+          logDateInput.value,
+          timeStartInput.value,
+          logDateEndInput.value,
+          timeEndInput.value
+        );
         durationBadge.textContent = info.label;
         overnightTag.classList.toggle('hidden', !info.isOvernight);
+        multiDayTag.classList.toggle('hidden', !info.isMultiDay);
+      }
+
+      function syncEndDateForOvernightIfNeeded() {
+        if (userManuallyChangedDateEnd) return;
+        const startIso = logDateInput.value;
+        const start24 = timeStartInput.value;
+        const end24 = timeEndInput.value;
+        if (!startIso || !start24 || !end24) return;
+        const targetEndIso = end24 < start24 ? addDaysToIso(startIso, 1) : startIso;
+        logDateEndInput.value = targetEndIso;
+        logDateEndDisplay.value = isoToSlashDate(targetEndIso);
       }
 
       function toggleAmPm(hhmm) {
@@ -1813,25 +2089,60 @@ function toMinutes_(hhmm) {
         return `${String((Number(match[1]) + 12) % 24).padStart(2, '0')}:${match[2]}`;
       }
 
+      // Date Start Handlers
       datePickerTrigger.addEventListener('click', () => {
         if (typeof logDateInput.showPicker === 'function') logDateInput.showPicker();
         else logDateInput.click();
       });
       logDateInput.addEventListener('change', () => {
-        if (logDateInput.value) logDateDisplay.value = isoToSlashDate(logDateInput.value);
+        if (logDateInput.value) {
+          logDateDisplay.value = isoToSlashDate(logDateInput.value);
+          if (!userManuallyChangedDateEnd) {
+            syncEndDateForOvernightIfNeeded();
+          }
+          updateDurationPreview();
+        }
       });
       logDateDisplay.addEventListener('blur', () => {
         const iso = slashToIsoDate(logDateDisplay.value);
         if (iso) {
           logDateInput.value = iso;
           logDateDisplay.value = isoToSlashDate(iso);
+          if (!userManuallyChangedDateEnd) {
+            syncEndDateForOvernightIfNeeded();
+          }
+          updateDurationPreview();
         }
       });
 
+      // Date End Handlers
+      dateEndPickerTrigger.addEventListener('click', () => {
+        if (typeof logDateEndInput.showPicker === 'function') logDateEndInput.showPicker();
+        else logDateEndInput.click();
+      });
+      logDateEndInput.addEventListener('change', () => {
+        if (logDateEndInput.value) {
+          userManuallyChangedDateEnd = true;
+          logDateEndDisplay.value = isoToSlashDate(logDateEndInput.value);
+          updateDurationPreview();
+        }
+      });
+      logDateEndDisplay.addEventListener('blur', () => {
+        const iso = slashToIsoDate(logDateEndDisplay.value);
+        if (iso) {
+          userManuallyChangedDateEnd = true;
+          logDateEndInput.value = iso;
+          logDateEndDisplay.value = isoToSlashDate(iso);
+          updateDurationPreview();
+        }
+      });
+
+      // Time Start & Time End Handlers
       timeStartTrigger.addEventListener('click', () => {
         const toggled = toggleAmPm(timeStartInput.value);
         timeStartInput.value = toggled;
         timeStartDisplay.value = hhmmTo12Hour(toggled);
+        syncEndDateForOvernightIfNeeded();
         updateDurationPreview();
       });
       timeStartDisplay.addEventListener('blur', () => {
@@ -1839,6 +2150,7 @@ function toMinutes_(hhmm) {
         if (parsed24) {
           timeStartInput.value = parsed24;
           timeStartDisplay.value = hhmmTo12Hour(parsed24);
+          syncEndDateForOvernightIfNeeded();
           updateDurationPreview();
         }
       });
@@ -1847,6 +2159,7 @@ function toMinutes_(hhmm) {
         const toggled = toggleAmPm(timeEndInput.value);
         timeEndInput.value = toggled;
         timeEndDisplay.value = hhmmTo12Hour(toggled);
+        syncEndDateForOvernightIfNeeded();
         updateDurationPreview();
       });
       timeEndDisplay.addEventListener('blur', () => {
@@ -1854,10 +2167,27 @@ function toMinutes_(hhmm) {
         if (parsed24) {
           timeEndInput.value = parsed24;
           timeEndDisplay.value = hhmmTo12Hour(parsed24);
+          syncEndDateForOvernightIfNeeded();
           updateDurationPreview();
         }
       });
 
+      // Category Handlers (Productivity / Quality Problem only)
+      logCategorySelect.addEventListener('change', () => {
+        logCategorySelect.value = normalizeAllowedCategory(logCategorySelect.value);
+        updateCategoryChipHighlight();
+      });
+      categoryPresetChipsContainer.addEventListener('click', (e) => {
+        const chip = e.target.closest('.category-preset-chip');
+        if (!chip) return;
+        const preset = chip.getAttribute('data-category-preset') || '';
+        if (ALLOWED_CATEGORIES.includes(preset)) {
+          logCategorySelect.value = preset;
+          updateCategoryChipHighlight();
+        }
+      });
+
+      // Reason Stop Handlers
       reasonPresetChipsContainer.addEventListener('click', (e) => {
         const chip = e.target.closest('.reason-preset-chip');
         if (!chip) return;
@@ -1874,6 +2204,7 @@ function toMinutes_(hhmm) {
         }
       });
 
+      // Line Handlers
       toggleNewLineBtn.addEventListener('click', () => {
         lineSelectWrapper.classList.add('hidden');
         newLineWrapper.classList.remove('hidden');
@@ -1892,6 +2223,7 @@ function toMinutes_(hhmm) {
         }
       });
 
+      // Model Handlers
       modelNameSelect.addEventListener('change', () => {
         if (modelNameSelect.value) modelNameInput.value = modelNameSelect.value;
       });
@@ -1922,6 +2254,7 @@ function toMinutes_(hhmm) {
         }
       });
 
+      // Master Lists Modal Handlers
       openMasterListsBtn.addEventListener('click', () => {
         renderMasterModalLists();
         masterListsModal.classList.remove('hidden');
@@ -1973,30 +2306,49 @@ function toMinutes_(hhmm) {
 
       resetMasterDefaultsBtn.addEventListener('click', () => {
         linesList = [...DEFAULT_LINES];
+        categoriesList = [...ALLOWED_CATEGORIES];
         modelsList = [...DEFAULT_MODELS];
         reasonsList = [...DEFAULT_REASONS];
         saveMasterList(LINES_STORAGE_KEY, linesList);
+        saveMasterList(CATEGORIES_STORAGE_KEY, categoriesList);
         saveMasterList(MODELS_STORAGE_KEY, modelsList);
         saveMasterList(REASONS_STORAGE_KEY, reasonsList);
         renderLineControls('Line A');
+        renderCategoryControls('Productivity');
         renderModelControls('');
         renderReasonControls();
         renderMasterModalLists();
       });
 
+      // Form Submission
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const isoDate = slashToIsoDate(logDateDisplay.value) || logDateInput.value;
+        dateError.classList.add('hidden');
+        dateEndError.classList.add('hidden');
+
+        const isoDateStart = slashToIsoDate(logDateDisplay.value) || logDateInput.value;
+        const isoDateEnd = slashToIsoDate(logDateEndDisplay.value) || logDateEndInput.value || isoDateStart;
         const start24 = parseFlexibleTimeTo24h(timeStartDisplay.value) || timeStartInput.value;
         const end24 = parseFlexibleTimeTo24h(timeEndDisplay.value) || timeEndInput.value;
-        if (!isoDate || !start24 || !end24) return;
 
-        const durationInfo = calculateDurationInfo(start24, end24);
+        if (!isoDateStart || !isoDateEnd || !start24 || !end24) return;
+
+        if (isoDateEnd < isoDateStart) {
+          dateEndError.textContent = 'Date End cannot be earlier than Date Start.';
+          dateEndError.classList.remove('hidden');
+          return;
+        }
+
+        const chosenCategory = normalizeAllowedCategory(logCategorySelect.value);
+        const durationInfo = calculateDurationInfo(isoDateStart, start24, isoDateEnd, end24);
         const newRecord = {
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-          dateIso: isoDate,
-          dateDisplay: isoToSlashDate(isoDate),
+          dateIso: isoDateStart,
+          dateDisplay: isoToSlashDate(isoDateStart),
+          dateEndIso: isoDateEnd,
+          dateEndDisplay: isoToSlashDate(isoDateEnd),
           line: logLineSelect.value,
+          category: chosenCategory,
           modelName: modelNameInput.value.trim(),
           timeStart24: start24,
           timeStartDisplay: hhmmTo12Hour(start24),
@@ -2005,6 +2357,7 @@ function toMinutes_(hhmm) {
           durationMinutes: durationInfo.minutes,
           durationLabel: durationInfo.label,
           isOvernight: durationInfo.isOvernight,
+          isMultiDay: durationInfo.isMultiDay,
           reasonStop: reasonStopInput.value.trim(),
         };
 
@@ -2012,25 +2365,39 @@ function toMinutes_(hhmm) {
         saveRecordsToStorage(records);
         renderRecords();
         autoSubmitToGoogleForm(newRecord);
+        showToast('Shift log saved.', 'success');
 
         reasonStopInput.value = '';
         modelNameInput.value = '';
         modelNameSelect.value = '';
+        userManuallyChangedDateEnd = false;
       });
 
       function getFilteredRecords() {
         const lineFilter = filterLineSelect.value;
+        const categoryFilter = filterCategorySelect.value;
         const query = searchRecordsInput.value.trim().toLowerCase();
+
         return records.filter((rec) => {
+          const recCategory = normalizeAllowedCategory(rec.category);
           const matchesLine = lineFilter === 'ALL' || rec.line === lineFilter;
+          const matchesCategory = categoryFilter === 'ALL' || recCategory === categoryFilter;
           const matchesQuery =
             !query ||
             (rec.modelName && rec.modelName.toLowerCase().includes(query)) ||
+            recCategory.toLowerCase().includes(query) ||
             (rec.reasonStop && rec.reasonStop.toLowerCase().includes(query)) ||
             (rec.dateDisplay && rec.dateDisplay.toLowerCase().includes(query)) ||
+            (rec.dateEndDisplay && rec.dateEndDisplay.toLowerCase().includes(query)) ||
             (rec.line && rec.line.toLowerCase().includes(query));
-          return matchesLine && matchesQuery;
+          return matchesLine && matchesCategory && matchesQuery;
         });
+      }
+
+      function getCategoryBadgeClasses(category) {
+        return normalizeAllowedCategory(category) === 'Quality Problem'
+          ? 'bg-purple-500/15 text-purple-300 border-purple-500/30'
+          : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
       }
 
       function renderRecords() {
@@ -2047,6 +2414,10 @@ function toMinutes_(hhmm) {
         emptyRecordsState.classList.add('hidden');
         recordsTableBody.innerHTML = filtered
           .map((rec) => {
+            const dateEndText = rec.dateEndDisplay || rec.dateDisplay || '—';
+            const categoryText = normalizeAllowedCategory(rec.category);
+            const categoryBadgeClass = getCategoryBadgeClasses(categoryText);
+
             const modelBadge = rec.modelName
               ? `<span class="inline-block px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-sky-200 border border-slate-700/70">${escapeHtml(rec.modelName)}</span>`
               : `<span class="text-xs text-slate-500">—</span>`;
@@ -2060,12 +2431,14 @@ function toMinutes_(hhmm) {
             return `
               <tr class="hover:bg-cardElevated/50 transition-colors">
                 <td class="py-3 px-3 font-mono text-xs sm:text-sm font-semibold text-slate-200 tabular-nums whitespace-nowrap">${escapeHtml(rec.dateDisplay)}</td>
+                <td class="py-3 px-3 font-mono text-xs sm:text-sm font-semibold text-slate-300 tabular-nums whitespace-nowrap">${escapeHtml(dateEndText)}</td>
                 <td class="py-3 px-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800/90 text-slate-100 border border-slate-700/70">${escapeHtml(rec.line)}</span></td>
+                <td class="py-3 px-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border ${categoryBadgeClass}">${escapeHtml(categoryText)}</span></td>
                 <td class="py-3 px-3 whitespace-nowrap">${modelBadge}</td>
                 <td class="py-3 px-3 font-mono text-xs sm:text-sm text-slate-300 tabular-nums whitespace-nowrap">${escapeHtml(rec.timeStartDisplay)}</td>
                 <td class="py-3 px-3 font-mono text-xs sm:text-sm text-slate-300 tabular-nums whitespace-nowrap">${escapeHtml(rec.timeEndDisplay)}${overnightPill}</td>
                 <td class="py-3 px-3 font-mono text-xs font-semibold text-amber-300 tabular-nums whitespace-nowrap">${escapeHtml(rec.durationLabel)}</td>
-                <td class="py-3 px-3 min-w-[180px]">${reasonBadge}</td>
+                <td class="py-3 px-3 min-w-[160px]">${reasonBadge}</td>
                 <td class="py-3 px-3 text-right whitespace-nowrap">
                   <button type="button" data-delete-id="${escapeHtml(rec.id)}" class="delete-record-btn inline-flex items-center justify-center p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-950/50 transition-colors cursor-pointer" aria-label="Delete record">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -2088,6 +2461,7 @@ function toMinutes_(hhmm) {
       });
 
       filterLineSelect.addEventListener('change', renderRecords);
+      filterCategorySelect.addEventListener('change', renderRecords);
       searchRecordsInput.addEventListener('input', renderRecords);
       toggleRecordsBtn.addEventListener('click', () => recordsPanel.classList.toggle('hidden'));
       clearAllBtn.addEventListener('click', () => {
@@ -2099,7 +2473,18 @@ function toMinutes_(hhmm) {
       exportCsvBtn.addEventListener('click', () => {
         const rowsToExport = getFilteredRecords();
         if (rowsToExport.length === 0) return;
-        const headers = ['Date', 'Line', 'Model Name', 'Time Start', 'Time End', 'Duration', 'Duration (Minutes)', 'Reason Stop'];
+        const headers = [
+          'Date Start',
+          'Date End',
+          'Line',
+          'Category',
+          'Model Name',
+          'Time Start',
+          'Time End',
+          'Duration',
+          'Duration (Minutes)',
+          'Reason Stop',
+        ];
         const csvEscape = (val) => {
           const str = String(val ?? '');
           return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
@@ -2107,7 +2492,18 @@ function toMinutes_(hhmm) {
         const csvLines = [
           headers.map(csvEscape).join(','),
           ...rowsToExport.map((r) =>
-            [r.dateDisplay, r.line, r.modelName || '', r.timeStartDisplay, r.timeEndDisplay, r.durationLabel, r.durationMinutes, r.reasonStop || '']
+            [
+              r.dateDisplay,
+              r.dateEndDisplay || r.dateDisplay,
+              r.line,
+              normalizeAllowedCategory(r.category),
+              r.modelName || '',
+              r.timeStartDisplay,
+              r.timeEndDisplay,
+              r.durationLabel,
+              r.durationMinutes,
+              r.reasonStop || '',
+            ]
               .map(csvEscape)
               .join(',')
           ),
@@ -2148,11 +2544,14 @@ function toMinutes_(hhmm) {
         document.body.removeChild(helper);
       });
 
+      // Initialize App
       populateGFormInputs();
       renderLineControls('Line A');
+      renderCategoryControls('Productivity');
       renderModelControls('');
       renderReasonControls();
       logDateDisplay.value = isoToSlashDate(logDateInput.value);
+      logDateEndDisplay.value = isoToSlashDate(logDateEndInput.value);
       timeStartDisplay.value = hhmmTo12Hour(timeStartInput.value);
       timeEndDisplay.value = hhmmTo12Hour(timeEndInput.value);
       updateDurationPreview();
